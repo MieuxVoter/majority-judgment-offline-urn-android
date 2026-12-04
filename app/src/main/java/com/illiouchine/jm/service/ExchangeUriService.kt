@@ -103,27 +103,27 @@ class ExchangeUriService(
     }
 
     fun uriMatchesPoll(uri: Uri): Boolean {
-        return uriMatchesFormat(uri)
-            && uriMatchesRoutePrefix(uri, prefix = pollRoutePathSegment)
+        return uriMatchesFormat(uri) &&
+            uriMatchesRoutePrefix(uri, prefix = pollRoutePathSegment)
     }
 
     fun uriMatchesBallots(uri: Uri): Boolean {
-        return uriMatchesFormat(uri)
-            && uriMatchesRoutePrefix(uri, prefix = ballotsRoutePathSegment)
+        return uriMatchesFormat(uri) &&
+            uriMatchesRoutePrefix(uri, prefix = ballotsRoutePathSegment)
     }
 
     private fun uriMatchesFormat(uri: Uri): Boolean {
-        return uriMatchesHost(uri)
-            && uri.pathSegments.isNotEmpty()
+        return uriMatchesHost(uri) &&
+            uri.pathSegments.isNotEmpty()
     }
 
     private fun uriMatchesHost(uri: Uri): Boolean {
-        return uri.scheme.equals(other = scheme, ignoreCase = true)
-            && (domain.isEmpty() || uri.host.equals(other = domain, ignoreCase = true))
+        return uri.scheme.equals(other = scheme, ignoreCase = true) &&
+            (domain.isEmpty() || uri.host.equals(other = domain, ignoreCase = true))
     }
 
     private fun uriMatchesRoutePrefix(uri: Uri, prefix: String): Boolean {
-        return (uri.pathSegments.first().equals(other = prefix, ignoreCase = true))
-            || (domain.isEmpty() && uri.host.equals(other = prefix, ignoreCase = true))
+        return (uri.pathSegments.first().equals(other = prefix, ignoreCase = true)) ||
+            (domain.isEmpty() && uri.host.equals(other = prefix, ignoreCase = true))
     }
 }

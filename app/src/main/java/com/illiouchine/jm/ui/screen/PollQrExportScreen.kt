@@ -220,7 +220,7 @@ fun PreviewPollQrExportScreen(
 
         val poll = Poll(
             id = 17,
-            uuid = UUID(42,42),
+            uuid = UUID(42, 42),
             pollConfig = PollConfig(
                 subject = "\uD83D\uDD2E Présidence Française 2027",
                 proposals = listOf(
