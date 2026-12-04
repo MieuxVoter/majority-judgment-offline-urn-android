@@ -5,21 +5,24 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.illiouchine.jm.R
-import com.illiouchine.jm.ui.composable.spacer.MediumVerticalSpacer
 import com.illiouchine.jm.ui.composable.title.ScreenTitle
 import com.illiouchine.jm.ui.theme.JmTheme
 import com.illiouchine.jm.ui.theme.Theme
@@ -34,6 +37,9 @@ fun GenericHelpScreen(
     onNavigateBack: () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
+    val scrollState = rememberScrollState()
+    val coroutineScope = rememberCoroutineScope()
+
     Scaffold(
         modifier = modifier
             .fillMaxSize()
@@ -44,10 +50,23 @@ fun GenericHelpScreen(
                     it
                 }
             },
+        floatingActionButton = {
+            FloatingActionButton(
+                modifier = Modifier
+                    .testTag("help_fab"),
+                onClick = {
+                    coroutineScope.launch {
+                        onNavigateBack()
+                    }
+                },
+            ) {
+                Icon(
+                    rememberVectorPainter(Icons.Filled.Close),
+                    stringResource(R.string.button_back),
+                )
+            }
+        },
     ) { innerPadding ->
-
-        val scrollState = rememberScrollState()
-        val coroutineScope = rememberCoroutineScope()
 
         Column(
             modifier = Modifier
@@ -64,20 +83,11 @@ fun GenericHelpScreen(
 
             content()
 
-            MediumVerticalSpacer()
-
-            Button(
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-                onClick = {
-                    coroutineScope.launch {
-                        onNavigateBack()
-                    }
-                },
-            ) {
-                Text(stringResource(R.string.button_back))
-            }
-
-            Spacer(Modifier.padding(vertical = Theme.spacing.large))
+            // Leave room for the Floating Action Button.
+            // > I guess this not handled by innerPadding because it's not always relevant?
+            // > This means we need to compute the actual size (plus padding) of our FAB.
+            // > It's quite bothersome AFAIK, so we don't and use this magic number hack instead:
+            Spacer(Modifier.height(Theme.spacing.large * 3))
         }
     }
 }
@@ -86,6 +96,12 @@ fun GenericHelpScreen(
     showSystemUi = true,
     uiMode = Configuration.UI_MODE_NIGHT_YES,
 )
+@Preview(
+    name = "Big Font",
+    showSystemUi = true,
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+    fontScale = 2.0f,
+)
 @Composable
 fun PreviewGenericHelpScreen(modifier: Modifier = Modifier) {
     JmTheme {
@@ -93,6 +109,7 @@ fun PreviewGenericHelpScreen(modifier: Modifier = Modifier) {
             title = "The Test Help",
             modifier = modifier,
         ) {
+            @Suppress("SpellCheckingInspection")
             Text(
                 """
                 Do reprehenderit pariatur reprehenderit bell. Soup tempor incididunt fugiat spinach et soba esse esse chia soba corn natural irure. Pariatur sanctuary shallot squash et consequat support sint soba est legumes sustain sincerity humility.

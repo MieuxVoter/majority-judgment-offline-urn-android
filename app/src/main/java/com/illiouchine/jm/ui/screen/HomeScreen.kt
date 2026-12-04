@@ -192,7 +192,10 @@ fun HomeScreen(
                 Spacer(Modifier.height(Theme.spacing.extraSmall))
             }
 
-            // Leave room for the floating action button
+            // Leave room for the Floating Action Button.
+            // > I guess this not handled by innerPadding because it's not always relevant?
+            // > This means we need to compute the actual size (plus padding) of our FAB.
+            // > It's quite bothersome AFAIK, so we don't and use this magic number hack instead:
             Spacer(Modifier.height(Theme.spacing.large * 3))
         }
     }
