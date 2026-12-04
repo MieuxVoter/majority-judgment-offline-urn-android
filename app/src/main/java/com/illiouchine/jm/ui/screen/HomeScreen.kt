@@ -18,11 +18,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -30,6 +33,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation3.runtime.NavKey
@@ -38,6 +42,7 @@ import com.illiouchine.jm.model.Poll
 import com.illiouchine.jm.ui.composable.PollDeletionConfirmationDialog
 import com.illiouchine.jm.ui.composable.PollSummary
 import com.illiouchine.jm.ui.composable.scaffold.MjuScaffold
+import com.illiouchine.jm.ui.composable.spacer.FabVerticalSpacer
 import com.illiouchine.jm.ui.composable.spacer.MediumVerticalSpacer
 import com.illiouchine.jm.ui.navigator.Screens
 import com.illiouchine.jm.ui.preview.PreviewDataFaker
@@ -62,6 +67,7 @@ fun HomeScreen(
     onExportBallots: (poll: Poll) -> Unit = {},
 ) {
     val coroutineScope = rememberCoroutineScope()
+    var fabSize by remember { mutableStateOf(IntSize.Zero) }
 
     MjuScaffold(
         modifier = modifier
@@ -77,7 +83,10 @@ fun HomeScreen(
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 modifier = Modifier
-                    .padding(Theme.spacing.medium)
+                    .padding(Theme.spacing.small)
+                    .onGloballyPositioned { coordinates ->
+                        fabSize = coordinates.size
+                    }
                     .testTag("home_fab"),
                 onClick = { onSetupBlankPoll() },
                 icon = { Icon(Icons.Filled.Add, null) },
@@ -172,31 +181,32 @@ fun HomeScreen(
                 }
             }
 
-            MediumVerticalSpacer()
-
-            Text(
-                modifier = Modifier.padding(bottom = 16.dp),
-                text = stringResource(R.string.home_try_poll_templates),
-            )
-            homeViewState.templates.forEach { template ->
-                OutlinedButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 30.dp),
-                    onClick = {
-                        onSetupTemplatePoll(template.slug)
-                    },
-                ) {
-                    Text(template.config.subject)
+            // V. And now let's show buttons to quick start a poll using a template
+            if (homeViewState.templates.isNotEmpty()) {
+                MediumVerticalSpacer()
+                Text(
+                    modifier = Modifier.padding(bottom = 16.dp),
+                    text = stringResource(R.string.home_try_poll_templates),
+                )
+                homeViewState.templates.forEach { template ->
+                    OutlinedButton(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 30.dp),
+                        onClick = {
+                            onSetupTemplatePoll(template.slug)
+                        },
+                    ) {
+                        Text(template.config.subject)
+                    }
+                    Spacer(Modifier.height(Theme.spacing.extraSmall))
                 }
-                Spacer(Modifier.height(Theme.spacing.extraSmall))
             }
 
             // Leave room for the Floating Action Button.
-            // > I guess this not handled by innerPadding because it's not always relevant?
-            // > This means we need to compute the actual size (plus padding) of our FAB.
-            // > It's quite bothersome AFAIK, so we don't and use this magic number hack instead:
-            Spacer(Modifier.height(Theme.spacing.large * 3))
+            FabVerticalSpacer(
+                fabSize = fabSize,
+            )
         }
     }
 }

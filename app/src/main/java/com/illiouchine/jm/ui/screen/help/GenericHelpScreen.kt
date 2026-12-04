@@ -3,9 +3,7 @@ package com.illiouchine.jm.ui.screen.help
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -16,13 +14,20 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntSize
 import com.illiouchine.jm.R
+import com.illiouchine.jm.ui.composable.spacer.FabVerticalSpacer
 import com.illiouchine.jm.ui.composable.title.ScreenTitle
 import com.illiouchine.jm.ui.theme.JmTheme
 import com.illiouchine.jm.ui.theme.Theme
@@ -39,6 +44,7 @@ fun GenericHelpScreen(
 ) {
     val scrollState = rememberScrollState()
     val coroutineScope = rememberCoroutineScope()
+    var fabSize by remember { mutableStateOf(IntSize.Zero) }
 
     Scaffold(
         modifier = modifier
@@ -53,6 +59,10 @@ fun GenericHelpScreen(
         floatingActionButton = {
             FloatingActionButton(
                 modifier = Modifier
+                    .padding(Theme.spacing.small)
+                    .onGloballyPositioned { coordinates ->
+                        fabSize = coordinates.size
+                    }
                     .testTag("help_fab"),
                 onClick = {
                     coroutineScope.launch {
@@ -84,10 +94,9 @@ fun GenericHelpScreen(
             content()
 
             // Leave room for the Floating Action Button.
-            // > I guess this not handled by innerPadding because it's not always relevant?
-            // > This means we need to compute the actual size (plus padding) of our FAB.
-            // > It's quite bothersome AFAIK, so we don't and use this magic number hack instead:
-            Spacer(Modifier.height(Theme.spacing.large * 3))
+            FabVerticalSpacer(
+                fabSize = fabSize,
+            )
         }
     }
 }
