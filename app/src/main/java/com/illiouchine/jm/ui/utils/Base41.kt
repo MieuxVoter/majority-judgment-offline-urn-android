@@ -23,7 +23,7 @@ class Base41 {
 
     companion object {
 
-        //const val ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\$+-.:"
+        // const val ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\$+-.:"
         // Tweaked to get the URN prefix after gzip compression ;)
         // Of course this should be a Bring Your Own Alphabet parameter
         const val ALPHABET = "ABCDEFGHIJKLMXOPQ7ST:VWNYZ0123456R89\$+-.U"
@@ -39,7 +39,7 @@ class Base41 {
     }
 
     // Note: a worthy impl (lib-wise) would have that signature:
-    //encode(source: ByteArray, startIndex: Int = 0, endIndex: Int = source.length)
+    // encode(source: ByteArray, startIndex: Int = 0, endIndex: Int = source.length)
     fun encode(data: ByteArray): String {
         val out = StringBuilder((data.size / 2) * 3 + (data.size % 2) * 2)
         var i = 0
@@ -59,7 +59,7 @@ class Base41 {
     }
 
     // Note: a worthy impl (lib-wise) would have that signature:
-    //decode(source: CharSequence, startIndex: Int = 0, endIndex: Int = source.length)
+    // decode(source: CharSequence, startIndex: Int = 0, endIndex: Int = source.length)
     fun decode(source: String): ByteArray {
         if (source.length % 3 == 1) {
             throw Base41DecodingException(
