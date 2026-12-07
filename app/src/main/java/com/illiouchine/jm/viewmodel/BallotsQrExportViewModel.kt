@@ -15,6 +15,7 @@ import com.illiouchine.jm.ui.navigator.NavigationAction
 import com.illiouchine.jm.ui.navigator.Screens
 import com.illiouchine.jm.ui.utils.imageBitmapFromPngBytes
 import com.illiouchine.jm.ui.utils.renderQrCodePngBytes
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -96,7 +97,13 @@ class BallotsQrExportViewModel(
          * The poll whose ballots we want to export.
          */
         val poll: Poll? = null,
+        /**
+         * The actual content of the screen, the QR Codes.
+         */
         val qrExports: List<BallotsQrExport> = emptyList(),
+        /**
+         * Some (already translated) error message we want to show the user.
+         */
         val errorMessage: String? = null,
     )
 
@@ -110,6 +117,7 @@ class BallotsQrExportViewModel(
         context: Context,
         pollId: Int,
     ) {
+        clearState()
         viewModelScope.launch {
             val poll = pollDataSource.getPollById(pollId)
 
@@ -144,26 +152,38 @@ class BallotsQrExportViewModel(
             return
         }
 
-        val ballotsDto = BallotsDto(
-            pollUuid = poll.uuid,
-            ballots = poll.ballots,
-        )
+        viewModelScope.launch(Dispatchers.IO) {
+            val ballotsDto = BallotsDto(
+                pollUuid = poll.uuid,
+                ballots = poll.ballots,
+            )
 
-        val qrExport = BallotsQrExport.createFromBallotsDto(
-            exchangeUriService = exchangeUriService,
-            ballotsDto = ballotsDto,
-        )
+            val qrExport = BallotsQrExport.createFromBallotsDto(
+                exchangeUriService = exchangeUriService,
+                ballotsDto = ballotsDto,
+            )
 
-        val qrExports = qrExport?.splitIfNecessary(
-            exchangeUriService = exchangeUriService,
-            maxAmountOfBytes = 650,
-        )
+            val qrExports = qrExport?.splitIfNecessary(
+                exchangeUriService = exchangeUriService,
+                maxAmountOfBytes = 650,
+            )
 
+            _viewState.update {
+                it.copy(
+                    poll = poll,
+                    errorMessage = null,
+                    qrExports = qrExports ?: emptyList(),
+                )
+            }
+        }
+    }
+
+    fun clearState() {
         _viewState.update {
             it.copy(
-                poll = poll,
-                errorMessage = null,
-                qrExports = qrExports ?: emptyList(),
+                poll = null,
+                errorMessage = "",
+                qrExports = emptyList(),
             )
         }
     }

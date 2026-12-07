@@ -246,7 +246,7 @@ fun PreviewBallotsQrExportScreen(
         ),
         ballots = buildList {
             val rng = Random(42)
-            for (i in 1..40) {
+            for (i in 1..10) {
                 add(
                     Ballot(
                         uuid = UUID(i.toLong(), 0),

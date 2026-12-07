@@ -11,7 +11,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -21,8 +24,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
@@ -30,6 +35,9 @@ import androidx.navigation3.ui.NavDisplay
 import com.illiouchine.jm.filters.BallotsFilterInterface
 import com.illiouchine.jm.filters.NoBallotsFilter
 import com.illiouchine.jm.service.ExchangeUriService
+import com.illiouchine.jm.ui.composable.scaffold.MjuScaffold
+import com.illiouchine.jm.ui.composable.spacer.MediumVerticalSpacer
+import com.illiouchine.jm.ui.composable.title.ScreenTitle
 import com.illiouchine.jm.ui.navigator.Screens
 import com.illiouchine.jm.ui.navigator.TopLevelBackStack
 import com.illiouchine.jm.ui.screen.AboutScreen
@@ -48,6 +56,8 @@ import com.illiouchine.jm.ui.screen.help.LotteryHelpScreen
 import com.illiouchine.jm.ui.screen.help.OpinionHelpScreen
 import com.illiouchine.jm.ui.screen.help.ProportionsHelpScreen
 import com.illiouchine.jm.ui.theme.JmTheme
+import com.illiouchine.jm.ui.theme.Theme
+import com.illiouchine.jm.ui.theme.spacing
 import com.illiouchine.jm.viewmodel.BallotsQrExportViewModel
 import com.illiouchine.jm.viewmodel.BallotsQrImportViewModel
 import com.illiouchine.jm.viewmodel.HomeViewModel
@@ -415,8 +425,33 @@ class MainActivity : ComponentActivity() {
                                     onBack = viewModel::onBack,
                                 )
                             } else {
-                                // TBD: perhaps we should create a ErrorScreen ?
-                                Text(text = "No poll to export ballots of.")
+                                // TODO: use a proper LoaderScreen
+                                MjuScaffold(
+                                    modifier = Modifier.fillMaxSize(),
+                                ) { innerPadding ->
+                                    Column(
+                                        modifier = Modifier
+                                            .padding(paddingValues = innerPadding)
+                                    ) {
+                                        ScreenTitle(
+                                            text = stringResource(R.string.action_export_ballots),
+                                        )
+                                        MediumVerticalSpacer()
+                                        Text(
+                                            modifier = Modifier
+                                                .padding(vertical = Theme.spacing.medium)
+                                                .align(Alignment.CenterHorizontally),
+                                            text = "Generating QR Codes…",
+                                        )
+                                        MediumVerticalSpacer()
+                                        Button(
+                                            modifier = Modifier
+                                                .padding(vertical = Theme.spacing.medium)
+                                                .align(Alignment.CenterHorizontally),
+                                            onClick = viewModel::onBack,
+                                        ) { Text(stringResource(R.string.action_cancel)) }
+                                    }
+                                }
                             }
                         }
                         entry<Screens.BallotsQrImport> { key ->
