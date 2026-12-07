@@ -44,7 +44,7 @@ import com.illiouchine.jm.ui.screen.AboutScreen
 import com.illiouchine.jm.ui.screen.BallotsQrExportScreen
 import com.illiouchine.jm.ui.screen.BallotsQrImportScreen
 import com.illiouchine.jm.ui.screen.HomeScreen
-import com.illiouchine.jm.ui.screen.LoaderScreen
+import com.illiouchine.jm.ui.screen.EasterEggScreen
 import com.illiouchine.jm.ui.screen.OnBoardingScreen
 import com.illiouchine.jm.ui.screen.PollQrExportScreen
 import com.illiouchine.jm.ui.screen.PollQrImportScreen
@@ -197,7 +197,7 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         entry<Screens.Loader> {
-                            LoaderScreen(
+                            EasterEggScreen(
                                 modifier = Modifier.fillMaxSize(),
                             )
                         }

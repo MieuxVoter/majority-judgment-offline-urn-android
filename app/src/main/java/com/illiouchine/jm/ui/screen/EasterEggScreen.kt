@@ -27,7 +27,7 @@ import com.illiouchine.jm.ui.composable.loading.defaultsEpicycloids
 
 @Preview
 @Composable
-fun LoaderScreen(
+fun EasterEggScreen(
     modifier: Modifier = Modifier,
 ) {
     var epicycloids by remember { mutableStateOf(defaultsEpicycloids) }
