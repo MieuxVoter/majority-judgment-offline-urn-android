@@ -137,7 +137,7 @@ class BallotsQrExportViewModel(
             _viewState.update {
                 it.copy(
                     poll = poll,
-                    errorMessage = "The poll is too ancient.",
+                    errorMessage = context.getString(R.string.error_that_poll_too_ancient),
                     qrExports = emptyList(),
                 )
             }
