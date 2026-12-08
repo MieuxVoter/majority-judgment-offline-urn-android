@@ -54,7 +54,7 @@ fun AboutScreen(
     onSuggestImprovement: () -> Unit = {},
     onContributeTranslations: () -> Unit = {},
     onOpenWebsite: () -> Unit = {},
-    onShowSpirograph: () -> Unit = {},
+    onTriggerEasterEgg: () -> Unit = {},
 ) {
     val coroutineScope = rememberCoroutineScope()
 
@@ -90,7 +90,7 @@ fun AboutScreen(
                 Image(
                     modifier = Modifier.pointerInput(Unit) {
                         detectTapGestures {
-                            onShowSpirograph()
+                            onTriggerEasterEgg()
                         }
                     },
                     painter = painterResource(R.drawable.onboarding_3),

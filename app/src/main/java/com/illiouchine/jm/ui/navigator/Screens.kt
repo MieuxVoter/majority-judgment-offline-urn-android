@@ -60,5 +60,5 @@ sealed interface Screens : NavKey {
     data object OpinionHelp : Screens
 
     @Serializable
-    data object Loader : Screens
+    data object EasterEgg : Screens
 }

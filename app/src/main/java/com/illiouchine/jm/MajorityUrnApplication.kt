@@ -70,7 +70,7 @@ val module = module {
             ballotsRoutePathSegment = "b",
         )
     }
-    single(qualifier = named("LegacyExchangeUriService")) {
+    single(qualifier = named("legacy")) {
         ExchangeUriService(
             // Legacy mju:// scheme
             scheme = "mju",

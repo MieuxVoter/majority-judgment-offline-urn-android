@@ -80,7 +80,7 @@ fun EasterEggScreen(
                 Loader(
                     modifier = modifier.fillMaxSize(),
                     spirograph = spirograph,
-                    onNextSpirograph = {
+                    onDoubleTap = {
                         currentEpicycloidPresetIndex =
                             (currentEpicycloidPresetIndex + 1) % epicycloids.size
                     },

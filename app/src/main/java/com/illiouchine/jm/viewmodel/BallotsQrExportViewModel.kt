@@ -117,7 +117,6 @@ class BallotsQrExportViewModel(
         context: Context,
         pollId: Int,
     ) {
-        clearState()
         viewModelScope.launch {
             val poll = pollDataSource.getPollById(pollId)
 
@@ -141,6 +140,7 @@ class BallotsQrExportViewModel(
         context: Context,
         poll: Poll,
     ) {
+        clearState()
         if (poll.uuid == null) {
             _viewState.update {
                 it.copy(
