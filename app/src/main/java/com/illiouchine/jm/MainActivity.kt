@@ -23,6 +23,7 @@ import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
@@ -417,6 +418,7 @@ class MainActivity : ComponentActivity() {
                             } else {
                                 // The poll will be available in the view state once initialization is done.
                                 LoaderScreen(
+                                    title = stringResource(R.string.label_loading),
                                     onCancel = viewModel::onBack,
                                 )
                             }
