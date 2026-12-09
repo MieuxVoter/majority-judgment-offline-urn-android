@@ -47,7 +47,9 @@ class BallotsQrExportViewModel(
                 ballotsDto: BallotsDto,
             ): BallotsQrExport? {
                 try {
-                    val qrContent = exchangeUriService.ballotsDtoToUri(ballotsDto)
+                    // We uppercase to stay in the Base45 range, so that QR Code encoding can use it.
+                    // Thus, in choosing our charset with care, we can cram more data per QR Code.
+                    val qrContent = exchangeUriService.ballotsDtoToUri(ballotsDto).uppercase()
                     val qrPngBytes = renderQrCodePngBytes(qrContent)
                     val qrBitmap = imageBitmapFromPngBytes(qrPngBytes)
                     return BallotsQrExport(
