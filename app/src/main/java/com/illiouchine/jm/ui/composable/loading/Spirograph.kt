@@ -82,10 +82,13 @@ data class Point(
     val x: Double,
     val y: Double,
 ) {
-    fun toOffset(size: Size): Offset {
+    fun toOffset(
+        size: Size,
+        scale: Float = 1.0f,
+    ): Offset {
         return Offset(
-            x = (x.toFloat() + 1.0f) * 0.5f * size.width,
-            y = (y.toFloat() + 1.0f) * 0.5f * size.height,
+            x = (x.toFloat() * scale + 1.0f) * 0.5f * size.width,
+            y = (y.toFloat() * scale + 1.0f) * 0.5f * size.height,
         )
     }
 }

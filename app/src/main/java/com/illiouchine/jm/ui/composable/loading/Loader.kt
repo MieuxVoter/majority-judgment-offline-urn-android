@@ -18,14 +18,15 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.illiouchine.jm.model.Grading
-import com.illiouchine.jm.ui.screen.LoaderScreen
+import com.illiouchine.jm.ui.screen.EasterEggScreen
 import com.illiouchine.jm.ui.theme.JmTheme
 
 @Composable
 fun Loader(
     modifier: Modifier = Modifier,
     spirograph: Spirograph = Spirograph(epicycloid = defaultsEpicycloids.first()),
-    onNextSpirograph: () -> Unit = {},
+    scale: Float = 1.0f,
+    onDoubleTap: () -> Unit = {},
 ) {
     val grading = Grading.Quality7Grading
     val amountOfOrbitals = grading.getAmountOfGrades()
@@ -54,7 +55,7 @@ fun Loader(
                 detectTapGestures(
                     onDoubleTap = {
                         // Change epicycloid (recharges full config from next preset)
-                        onNextSpirograph()
+                        onDoubleTap()
                     },
                 )
             }
@@ -71,7 +72,7 @@ fun Loader(
                     radius = (10f * (trailLength - trail) / trailLength).dp.toPx(),
                     center = spirograph.getPoint(
                         position = position - (trail * trailDelay),
-                    ).toOffset(size),
+                    ).toOffset(size, scale),
                     alpha = (1f * (trailLength - trail) / trailLength),
                 )
             }
@@ -81,7 +82,7 @@ fun Loader(
                 radius = 10.dp.toPx(),
                 center = spirograph.getPoint(
                     position = position,
-                ).toOffset(size),
+                ).toOffset(size, scale),
             )
         }
     }
@@ -91,9 +92,9 @@ fun Loader(
     uiMode = Configuration.UI_MODE_NIGHT_YES or Configuration.UI_MODE_TYPE_NORMAL,
 )
 @Composable
-private fun PreviewLoader() {
+private fun PreviewEasterEgg() {
     JmTheme {
-        LoaderScreen(
+        EasterEggScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight(),

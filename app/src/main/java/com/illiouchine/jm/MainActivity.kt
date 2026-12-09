@@ -23,6 +23,7 @@ import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
@@ -35,6 +36,7 @@ import com.illiouchine.jm.ui.navigator.TopLevelBackStack
 import com.illiouchine.jm.ui.screen.AboutScreen
 import com.illiouchine.jm.ui.screen.BallotsQrExportScreen
 import com.illiouchine.jm.ui.screen.BallotsQrImportScreen
+import com.illiouchine.jm.ui.screen.EasterEggScreen
 import com.illiouchine.jm.ui.screen.HomeScreen
 import com.illiouchine.jm.ui.screen.LoaderScreen
 import com.illiouchine.jm.ui.screen.OnBoardingScreen
@@ -68,13 +70,12 @@ import org.koin.core.qualifier.named
  */
 class MainActivity : ComponentActivity() {
 
-    // Feature: we can request any service we want via koin, our dependency injection container.
-    //          See ./MajorityUrnApplication.kt where services are declared.
+    // About the get() below:
+    // We can request any service we want via KOIN, our dependency injection container.
+    // See ./MajorityUrnApplication.kt where services are declared.
 
     private val exchangeUriService: ExchangeUriService = get()
-    private val legacyExchangeUriService: ExchangeUriService = get(
-        qualifier = named("LegacyExchangeUriService"),
-    )
+    private val legacyExchangeUriService: ExchangeUriService = get(qualifier = named("legacy"))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -182,12 +183,12 @@ class MainActivity : ComponentActivity() {
                         entry<Screens.About> {
                             AboutScreen(
                                 modifier = Modifier,
-                                onShowSpirograph = { topLevelBackStack.add(Screens.Loader) },
+                                onTriggerEasterEgg = { topLevelBackStack.add(Screens.EasterEgg) },
                                 onBottomBarItemSelected = { topLevelBackStack.switchTopLevel(it) },
                             )
                         }
-                        entry<Screens.Loader> {
-                            LoaderScreen(
+                        entry<Screens.EasterEgg> {
+                            EasterEggScreen(
                                 modifier = Modifier.fillMaxSize(),
                             )
                         }
@@ -415,8 +416,11 @@ class MainActivity : ComponentActivity() {
                                     onBack = viewModel::onBack,
                                 )
                             } else {
-                                // TBD: perhaps we should create a ErrorScreen ?
-                                Text(text = "No poll to export ballots of.")
+                                // The poll will be available in the view state once initialization is done.
+                                LoaderScreen(
+                                    title = stringResource(R.string.label_loading),
+                                    onCancel = viewModel::onBack,
+                                )
                             }
                         }
                         entry<Screens.BallotsQrImport> { key ->
