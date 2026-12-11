@@ -11,7 +11,10 @@ import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -40,26 +43,19 @@ fun GradeSelectionButton(
     ) {
         Text(
             text = text,
-//            fontSize = 24.sp, // experimenting with autoSize instead
             autoSize = TextAutoSize.StepBased(
                 minFontSize = 8.sp,
                 maxFontSize = 80.sp,
             ),
             maxLines = 1,
+            style = TextStyle(
+                shadow = Shadow(
+                    color = Color.Black,
+                    offset = Offset.Zero,
+                    blurRadius = 24f,
+                )
+            )
         )
-        // Example with outline
-//        Text(
-//            text = text,
-//            fontSize = 5.em,
-//            style = TextStyle.Default.copy(
-//                fontSize = 64.sp,
-//                drawStyle = Stroke(
-//                    miter = 10f,
-//                    width = 5f,
-//                    join = StrokeJoin.Round,
-//                )
-//            )
-//        )
     }
 }
 
@@ -126,6 +122,15 @@ private fun PreviewGradeSelectionButtonBigFont() {
                 text = "VERY GOOD",
                 bgColor = Color.DarkGray,
                 fgColor = Color.White,
+            )
+            SmallVerticalSpacer()
+            GradeSelectionButton(
+                modifier = Modifier
+                    .height(64.dp)
+                    .fillMaxWidth(),
+                text = "LEGIBLE",
+                bgColor = Color(0xffde9524),
+                fgColor = Color(0xfffbe9a6),
             )
         }
     }
