@@ -35,7 +35,7 @@ import com.illiouchine.jm.R
 import com.illiouchine.jm.model.Ballot
 import com.illiouchine.jm.model.Judgment
 import com.illiouchine.jm.ui.composable.BallotCountRow
-import com.illiouchine.jm.ui.composable.GradeSelectionList
+import com.illiouchine.jm.ui.composable.grade.GradeSelectionList
 import com.illiouchine.jm.ui.composable.JudgmentBalls
 import com.illiouchine.jm.ui.composable.PollSubject
 import com.illiouchine.jm.ui.composable.scaffold.MjuSnackbar

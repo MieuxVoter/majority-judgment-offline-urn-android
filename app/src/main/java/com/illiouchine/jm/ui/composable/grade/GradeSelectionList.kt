@@ -1,4 +1,4 @@
-package com.illiouchine.jm.ui.composable
+package com.illiouchine.jm.ui.composable.grade
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement

@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation3.runtime.NavKey
 import com.illiouchine.jm.R
 import com.illiouchine.jm.model.Grading
-import com.illiouchine.jm.ui.composable.GradingSelectionRow
+import com.illiouchine.jm.ui.composable.grade.GradingSelectionRow
 import com.illiouchine.jm.ui.composable.scaffold.MjuScaffold
 import com.illiouchine.jm.ui.composable.scaffold.MjuSnackbar
 import com.illiouchine.jm.ui.composable.title.ScreenTitle

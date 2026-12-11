@@ -21,8 +21,8 @@ fun renderQrCodePngBytes(qrContent: String): ByteArray {
 
 fun imageBitmapFromPngBytes(encodedImageData: ByteArray): ImageBitmap {
     return BitmapFactory.decodeByteArray(
-        encodedImageData,
-        0,
-        encodedImageData.size,
+        /* data   = */ encodedImageData,
+        /* offset = */ 0,
+        /* length = */ encodedImageData.size,
     ).asImageBitmap()
 }
