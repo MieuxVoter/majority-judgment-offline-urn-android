@@ -17,9 +17,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
@@ -39,7 +37,7 @@ import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
-fun GradeSelectionList(
+fun GradeSelectionForVoting(
     pollConfig: PollConfig,
     forProposalIndex: Int,
     gradeHeight: Dp = Dp.Unspecified,
@@ -86,46 +84,40 @@ fun GradeSelectionList(
     }
 
     var selectedGradeIndex: Int? by remember { mutableStateOf(null) }
+    val actionCoroutine = rememberCoroutineScope()
 
-    for ((gradeIndex, grade) in pollConfig.grading.grades.withIndex()) {
-        // val interactionSource = remember { MutableInteractionSource() }
-        // val interactionSourceIsPressed by interactionSource.collectIsFocusedAsState()
-        val coroutine = rememberCoroutineScope()
-
-        val gradeName = stringResource(grade.name)
-        val onClickSemanticsLabel = stringResource(
+    val gradeSemanticsLabels = pollConfig.grading.grades.map { grade ->
+        stringResource(
             R.string.tts_judge_proposal_as_grade,
             forProposalName,
-            gradeName,
+            stringResource(id = grade.name),
         )
+    }
+    val gradeEnabledStates = List(pollConfig.grading.grades.size) { gradeIndex ->
+        ((selectedGradeIndex == null) || (selectedGradeIndex == gradeIndex))
+    }
 
-        GradeSelectionButton(
-            modifier = Modifier
-                .testTag("grade_selection_$gradeIndex")
-                .fillMaxWidth()
-                .height(gradeHeight)
-                .padding(vertical = Theme.spacing.extraSmall + Theme.spacing.tiny)
-                .semantics {
-                    onClick(
-                        label = onClickSemanticsLabel,
-                        action = null,
-                    )
-                },
-            enabled = ((selectedGradeIndex == null) || (selectedGradeIndex == gradeIndex)),
-            text = gradeName.uppercase(),
-            bgColor = pollConfig.grading.getGradeColor(gradeIndex),
-            fgColor = pollConfig.grading.getGradeTextColor(gradeIndex),
-        ) {
+    GradeSelectionColumn(
+        modifier = Modifier,
+        gradeModifier = Modifier
+            .height(gradeHeight)
+            .padding(vertical = Theme.spacing.extraSmall + Theme.spacing.tiny)
+            ,
+        grading = pollConfig.grading,
+        gradeSemanticsLabels = gradeSemanticsLabels,
+        gradeEnabledStates = gradeEnabledStates,
+        highestGradeUpTop = false,
+        onGradeSelected = { gradeIndex ->
             if (selectedGradeIndex == null) {
                 selectedGradeIndex = gradeIndex
-                coroutine.launch {
+                actionCoroutine.launch {
                     delay(duration = 150.milliseconds)
                     onGradeSelected(gradeIndex)
                     selectedGradeIndex = null
                 }
             }
-        }
-    }
+        },
+    )
 }
 
 @Preview(
@@ -134,10 +126,10 @@ fun GradeSelectionList(
     fontScale = 1.0f,
 )
 @Composable
-private fun PreviewBiasedGradeList() {
+private fun PreviewBiasedGradeForVoting() {
     JmTheme {
         Column {
-            GradeSelectionList(
+            GradeSelectionForVoting(
                 pollConfig = PreviewDataFaker.pollConfig(),
                 forProposalIndex = 2,
                 onGradeSelected = {},
@@ -152,10 +144,10 @@ private fun PreviewBiasedGradeList() {
     fontScale = 1.0f,
 )
 @Composable
-private fun Preview5GradeList() {
+private fun Preview5GradeForVoting() {
     JmTheme {
         Column {
-            GradeSelectionList(
+            GradeSelectionForVoting(
                 pollConfig = PreviewDataFaker.pollConfig(),
                 forProposalIndex = 2,
                 onGradeSelected = {},
@@ -172,10 +164,10 @@ private fun Preview5GradeList() {
     fontScale = 2.0f,
 )
 @Composable
-private fun Preview7GradeList() {
+private fun Preview7GradeForVoting() {
     JmTheme {
         Column {
-            GradeSelectionList(
+            GradeSelectionForVoting(
                 pollConfig = PreviewDataFaker.pollConfig(grading = Grading.Quality7Grading),
                 forProposalIndex = 2,
                 onGradeSelected = {},

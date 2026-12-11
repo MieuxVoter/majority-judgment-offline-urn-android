@@ -35,7 +35,7 @@ import com.illiouchine.jm.R
 import com.illiouchine.jm.model.Ballot
 import com.illiouchine.jm.model.Judgment
 import com.illiouchine.jm.ui.composable.BallotCountRow
-import com.illiouchine.jm.ui.composable.grade.GradeSelectionList
+import com.illiouchine.jm.ui.composable.grade.GradeSelectionForVoting
 import com.illiouchine.jm.ui.composable.JudgmentBalls
 import com.illiouchine.jm.ui.composable.PollSubject
 import com.illiouchine.jm.ui.composable.scaffold.MjuSnackbar
@@ -150,7 +150,7 @@ fun PollVotingScreen(
                 val currentProposalIndex = pollVotingState.currentProposalsOrder[
                     pollVotingState.currentBallot!!.judgments.size
                 ]
-                GradeSelectionList(
+                GradeSelectionForVoting(
                     pollConfig = pollVotingState.pollConfig,
                     forProposalIndex = currentProposalIndex,
                     gradeHeight = 80.dp,

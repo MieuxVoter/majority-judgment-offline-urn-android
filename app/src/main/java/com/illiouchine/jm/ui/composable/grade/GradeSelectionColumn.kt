@@ -16,6 +16,8 @@ import androidx.compose.ui.unit.dp
 import com.illiouchine.jm.extensions.reversedIf
 import com.illiouchine.jm.model.Grading
 import com.illiouchine.jm.ui.theme.JmTheme
+import com.illiouchine.jm.ui.theme.Theme
+import com.illiouchine.jm.ui.theme.spacing
 
 @Composable
 fun GradeSelectionColumn(
@@ -23,12 +25,16 @@ fun GradeSelectionColumn(
     gradeModifier: Modifier = Modifier,
     grading: Grading,
     gradeSemanticsLabels: List<String>? = null,
+    gradeEnabledStates: List<Boolean>? = null,
     gradeTestTagPrefix: String = "grade_selection_button_",
     highestGradeUpTop: Boolean = false,
     onGradeSelected: (gradeIndex: Int) -> Unit = {},
 ) {
     if (gradeSemanticsLabels != null) {
         require(gradeSemanticsLabels.size == grading.grades.size)
+    }
+    if (gradeEnabledStates != null) {
+        require(gradeEnabledStates.size == grading.grades.size)
     }
 
     Column(
@@ -51,6 +57,11 @@ fun GradeSelectionColumn(
                             action = null,
                         )
                     },
+                enabled = if (gradeEnabledStates == null) {
+                    true
+                } else {
+                    gradeEnabledStates[gradeIndex]
+                },
                 text = gradeName.uppercase(),
                 bgColor = grading.getGradeColor(gradeIndex),
                 fgColor = grading.getGradeTextColor(gradeIndex),
@@ -72,7 +83,7 @@ private fun PreviewGradeSelectionColumn7() {
     JmTheme {
         Column {
             GradeSelectionColumn(
-                modifier = Modifier.padding(all = 32.dp),
+                modifier = Modifier.padding(all = Theme.spacing.large),
                 gradeModifier = Modifier.height(64.dp),
                 grading = Grading.Quality7Grading,
                 onGradeSelected = {},

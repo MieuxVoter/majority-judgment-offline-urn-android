@@ -137,11 +137,6 @@ fun GradingThumbnail(
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.SpaceAround,
     ) {
-        // Do we really need to provide the grading's title here ?
-//        Text(
-//            text = stringResource(grading.name),
-//        )
-
         grading.grades.reversed().forEach { grade ->
 
             var boxSize by remember { mutableStateOf(IntSize.Zero) }
