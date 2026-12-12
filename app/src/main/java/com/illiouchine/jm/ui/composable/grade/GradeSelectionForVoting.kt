@@ -101,8 +101,7 @@ fun GradeSelectionForVoting(
         modifier = Modifier,
         gradeModifier = Modifier
             .height(gradeHeight)
-            .padding(vertical = Theme.spacing.extraSmall + Theme.spacing.tiny)
-            ,
+            .padding(vertical = Theme.spacing.extraSmall + Theme.spacing.tiny),
         grading = pollConfig.grading,
         gradeSemanticsLabels = gradeSemanticsLabels,
         gradeEnabledStates = gradeEnabledStates,
