@@ -122,7 +122,7 @@ fun PollQrImportScreen(
 
             if (state.importedPoll != null) {
                 Text(
-                    text = stringResource(R.string.import_poll_hero_message),
+                    text = stringResource(R.string.poll_import_hero_message),
                 )
                 MediumVerticalSpacer()
 
