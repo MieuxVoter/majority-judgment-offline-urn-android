@@ -465,8 +465,12 @@ fun ResultScreen(
                 ) {
                     Column {
                         SectionTitleWithIcon(
-                            text = stringResource(R.string.lottery),
-                            iconDescription = "More information about the weighted lottery.",
+                            text = stringResource(
+                                id = R.string.lottery,
+                            ),
+                            iconDescription = stringResource(
+                                id = R.string.tts_more_information_about_the_weighted_lottery,
+                            ),
                             onClickOnIcon = {
                                 coroutineScope.launch {
                                     onShowLotteryHelp()
@@ -483,13 +487,13 @@ fun ResultScreen(
                                 a = lottery.size,
                                 b = poll.pollConfig.proposals.size,
                             )
-                            (0..<maxAmount).forEach {
+                            for (i in (0..<maxAmount)) {
                                 AnimatedVisibility(
-                                    visible = lotteryRevealCursor > it
+                                    visible = lotteryRevealCursor > i
                                 ) {
                                     Column {
-                                        val chosenIndex = lottery[it]
-                                        Text("#${it + 1} is ${poll.pollConfig.proposals[chosenIndex]}")
+                                        val chosenIndex = lottery[i]
+                                        Text("#${i + 1} is ${poll.pollConfig.proposals[chosenIndex]}")
                                         SmallVerticalSpacer()
                                     }
                                 }
@@ -502,7 +506,7 @@ fun ResultScreen(
                                     },
                                 ) {
                                     Text(
-                                        text = "Roll a Random Winner",
+                                        text = stringResource(R.string.action_roll_a_random_winner),
                                     )
                                 }
                             }

@@ -72,7 +72,7 @@ fun GenericHelpScreen(
             ) {
                 Icon(
                     rememberVectorPainter(Icons.Filled.Close),
-                    stringResource(R.string.button_back),
+                    stringResource(R.string.action_back),
                 )
             }
         },

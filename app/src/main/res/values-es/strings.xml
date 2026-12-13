@@ -90,7 +90,7 @@
     <string name="toast_that_poll_does_not_exist">Esa encuesta ya no existe.</string>
     <string name="five_urgency_grades">Cinco grados de urgencia</string>
     <string name="five_priority_grades">Cinco grados de prioridad</string>
-    <string name="button_back">Atrás</string>
+    <string name="action_back">Atrás</string>
     <string name="label_show_proportions">Proporcional</string>
     <string name="proportional_algorithm_none">Ninguno</string>
     <string name="proportional_algorithm_osmotic_favoritism">Favoritismo Preferencial</string>
