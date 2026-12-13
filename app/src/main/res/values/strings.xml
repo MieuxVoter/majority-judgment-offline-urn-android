@@ -102,6 +102,7 @@
     <string name="action_roll_a_random_winner">Roll a Random Winner</string>
     <string name="proportional_algorithm">Proportional Algorithm</string>
     <string name="lottery">Lottery</string>
+    <string name="lottery_number_n_is_proposal">#%1$d is %2$s</string>
     <string name="opinion_profile">Opinion Profile</string>
     <string name="plot_title_opinion_profile">Total amount of judgments cast per grade.</string>
     <string name="nuance_profile">Nuance Profile</string>
@@ -175,8 +176,9 @@
     <string name="tts_deactivate">deactivate</string>
     <string name="tts_setting">setting</string>
     <string name="tts_show_explanation">show explanation</string>
-    <string name="tts_more_information_about_proportional_algorithms">More information about proportional algorithms</string>
+    <string name="tts_more_information_about_proportional_algorithms">More information about proportional algorithms.</string>
     <string name="tts_more_information_about_the_weighted_lottery">More information about the weighted lottery.</string>
+    <string name="tts_more_information_about_the_opinion_profile">More information about the opinion profile.</string>
     <string name="tts_remove_the_proposal">remove the proposal</string>
     <string name="tts_add_the_proposal">add the proposal</string>
     <string name="tts_judge_proposal_as_grade">judge %1$s as %2$s</string>

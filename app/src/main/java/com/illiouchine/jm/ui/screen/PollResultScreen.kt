@@ -493,7 +493,13 @@ fun ResultScreen(
                                 ) {
                                     Column {
                                         val chosenIndex = lottery[i]
-                                        Text("#${i + 1} is ${poll.pollConfig.proposals[chosenIndex]}")
+                                        Text(
+                                            stringResource(
+                                                id = R.string.lottery_number_n_is_proposal,
+                                                i + 1,
+                                                poll.pollConfig.proposals[chosenIndex]
+                                            )
+                                        )
                                         SmallVerticalSpacer()
                                     }
                                 }
@@ -506,7 +512,9 @@ fun ResultScreen(
                                     },
                                 ) {
                                     Text(
-                                        text = stringResource(R.string.action_roll_a_random_winner),
+                                        text = stringResource(
+                                            id = R.string.action_roll_a_random_winner,
+                                        ),
                                     )
                                 }
                             }
@@ -519,8 +527,12 @@ fun ResultScreen(
 
             if (amountOfBallots > 0) {
                 SectionTitleWithIcon(
-                    text = stringResource(R.string.opinion_profile),
-                    iconDescription = "More information about the opinion profile.",
+                    text = stringResource(
+                        id = R.string.opinion_profile,
+                    ),
+                    iconDescription = stringResource(
+                        id = R.string.tts_more_information_about_the_opinion_profile,
+                    ),
                     onClickOnIcon = {
                         coroutineScope.launch {
                             onShowOpinionHelp()
@@ -538,7 +550,7 @@ fun ResultScreen(
                 LinearMeritProfileCanvas(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 16.dp)
+                        .padding(start = Theme.spacing.medium)
                         .height(Theme.spacing.medium + Theme.spacing.small),
                     proposalTally = pollTallyAsProposalTally,
                     grading = grading,
@@ -583,7 +595,7 @@ fun ResultScreen(
                 ProximityBarChart(
                     modifier = Modifier
                         .height(
-                            16.dp *
+                            Theme.spacing.medium *
                                 partialProximityAnalysis.proposals.size *
                                 partialProximityAnalysis.proposals.size
                         )
