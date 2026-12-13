@@ -26,7 +26,6 @@ fun ProportionsHelpScreen(
     modifier: Modifier = Modifier,
     onNavigateBack: () -> Unit = {},
 ) {
-
     GenericHelpScreen(
         modifier = modifier,
         title = stringResource(R.string.title_proportional_representation),
