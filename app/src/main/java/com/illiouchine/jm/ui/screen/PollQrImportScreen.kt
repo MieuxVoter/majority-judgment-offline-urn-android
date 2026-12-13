@@ -80,7 +80,7 @@ fun PollQrImportScreen(
 
         Column(
             modifier = modifier
-                .padding(innerPadding)
+                .padding(paddingValues = innerPadding)
                 .padding(horizontal = Theme.spacing.small)
                 .fillMaxSize()
                 .verticalScroll(state = scrollState),
@@ -111,9 +111,8 @@ fun PollQrImportScreen(
 
             if (state.existingPoll != null) {
                 Text(
-                    text = "The poll you're trying to import already exists on this device.",
+                    text = stringResource(id = R.string.error_poll_to_import_already_exists),
                 )
-
                 MediumVerticalSpacer()
 
                 CancelAsPrimaryButton()
@@ -123,16 +122,14 @@ fun PollQrImportScreen(
 
             if (state.importedPoll != null) {
                 Text(
-                    text = "You are about to import a poll configuration on this device. Here's what it is about:",
+                    text = stringResource(R.string.import_poll_hero_message),
                 )
-
                 MediumVerticalSpacer()
 
                 TextWithUnicodeIconRow(
                     unicodeIcon = "\uD83D\uDD2E",
                     text = state.importedPoll.pollConfig.subject,
                 )
-
                 SmallVerticalSpacer()
 
                 for (proposalName in state.importedPoll.pollConfig.proposals) {
@@ -148,7 +145,6 @@ fun PollQrImportScreen(
                     unicodeIcon = "⛅",
                     text = stringResource(state.importedPoll.pollConfig.grading.name),
                 )
-
                 MediumVerticalSpacer()
 
                 ActionRowCancelConfirm(
@@ -201,7 +197,8 @@ fun PreviewPollQrImportScreen(
                 "Gabriel Attal",
                 "Fabien Roussel",
                 "François Asselineau",
-                "C'est Pas Marqué dans les Livres, le Plus Important À Vivr— TA GUEUUULE ! Juliette Arnaud, en Avant les Histoires !",
+                "C'est Pas Marqué dans les Livres, le Plus Important À Vivr— TA GUEUUULE !" +
+                    " Juliette Arnaud, en Avant les Histoires !",
             ),
             grading = Grading.Quality7Grading,
         ),

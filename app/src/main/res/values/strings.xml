@@ -166,8 +166,10 @@
     <string name="proportions_help_paragraph_1">The purpose of proportional representation is to share amongst candidates a finite resource such as time, assembly seats, money…</string>
     <string name="proportions_help_paragraph_2">There are many algorithms that can compute a proportional representation, each with its own virtues and issues.</string>
     <string name="proportions_help_paragraph_3">Choose wisely.</string>
+    <string name="import_poll_hero_message">You are about to import a poll configuration on this device. Here\'s what it is about:</string>
     <string name="toast_you_cannot_go_back_from_here">You cannot go back from here, that would be cheating.</string>
     <string name="toast_that_poll_does_not_exist">That poll does not exist anymore.</string>
+    <string name="error_poll_to_import_already_exists">The poll you\'re trying to import already exists on this device.</string>
     <string name="error_that_poll_too_ancient">That poll is too ancient.</string>
     <string name="error_while_decompressing_imported_poll">There was an issue while decompressing the imported poll.</string>
     <string name="error_while_deserializing_imported_poll">There was an issue while deserializing the imported poll.</string>
