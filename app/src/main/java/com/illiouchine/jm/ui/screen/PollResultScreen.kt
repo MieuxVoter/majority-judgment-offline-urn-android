@@ -465,8 +465,12 @@ fun ResultScreen(
                 ) {
                     Column {
                         SectionTitleWithIcon(
-                            text = stringResource(R.string.lottery),
-                            iconDescription = "More information about the weighted lottery.",
+                            text = stringResource(
+                                id = R.string.lottery,
+                            ),
+                            iconDescription = stringResource(
+                                id = R.string.tts_more_information_about_the_weighted_lottery,
+                            ),
                             onClickOnIcon = {
                                 coroutineScope.launch {
                                     onShowLotteryHelp()
@@ -483,13 +487,19 @@ fun ResultScreen(
                                 a = lottery.size,
                                 b = poll.pollConfig.proposals.size,
                             )
-                            (0..<maxAmount).forEach {
+                            for (i in (0..<maxAmount)) {
                                 AnimatedVisibility(
-                                    visible = lotteryRevealCursor > it
+                                    visible = lotteryRevealCursor > i
                                 ) {
                                     Column {
-                                        val chosenIndex = lottery[it]
-                                        Text("#${it + 1} is ${poll.pollConfig.proposals[chosenIndex]}")
+                                        val chosenIndex = lottery[i]
+                                        Text(
+                                            stringResource(
+                                                id = R.string.lottery_number_n_is_proposal,
+                                                i + 1,
+                                                poll.pollConfig.proposals[chosenIndex]
+                                            )
+                                        )
                                         SmallVerticalSpacer()
                                     }
                                 }
@@ -502,7 +512,9 @@ fun ResultScreen(
                                     },
                                 ) {
                                     Text(
-                                        text = "Roll a Random Winner",
+                                        text = stringResource(
+                                            id = R.string.action_roll_a_random_winner,
+                                        ),
                                     )
                                 }
                             }
@@ -515,8 +527,12 @@ fun ResultScreen(
 
             if (amountOfBallots > 0) {
                 SectionTitleWithIcon(
-                    text = stringResource(R.string.opinion_profile),
-                    iconDescription = "More information about the opinion profile.",
+                    text = stringResource(
+                        id = R.string.opinion_profile,
+                    ),
+                    iconDescription = stringResource(
+                        id = R.string.tts_more_information_about_the_opinion_profile,
+                    ),
                     onClickOnIcon = {
                         coroutineScope.launch {
                             onShowOpinionHelp()
@@ -534,7 +550,7 @@ fun ResultScreen(
                 LinearMeritProfileCanvas(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 16.dp)
+                        .padding(start = Theme.spacing.medium)
                         .height(Theme.spacing.medium + Theme.spacing.small),
                     proposalTally = pollTallyAsProposalTally,
                     grading = grading,
@@ -579,7 +595,7 @@ fun ResultScreen(
                 ProximityBarChart(
                     modifier = Modifier
                         .height(
-                            16.dp *
+                            Theme.spacing.medium *
                                 partialProximityAnalysis.proposals.size *
                                 partialProximityAnalysis.proposals.size
                         )

@@ -86,7 +86,7 @@
     <string name="button_skip">atla</string>
     <string name="setting_pin_screen_label">Seçmenlerin uygulamadan çıkmasını engelle</string>
     <string name="setting_play_sound_label">Bir oy kullanıldığında sesle bildir</string>
-    <string name="button_back">Geri</string>
+    <string name="action_back">Geri</string>
     <string name="toast_that_poll_does_not_exist">Bu anket artık yok.</string>
     <string name="grade_high_priority">yüksek öncelikli</string>
     <string name="grade_no_priority">öncelikli değil</string>

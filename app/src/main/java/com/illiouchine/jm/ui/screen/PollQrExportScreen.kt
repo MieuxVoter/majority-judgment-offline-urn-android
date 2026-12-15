@@ -9,16 +9,22 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.Clipboard
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
@@ -51,13 +57,30 @@ fun PollQrExportScreen(
     state: PollQrExportViewModel.PollQrExportViewState,
     onBack: () -> Unit = {},
 ) {
+    val scrollState = rememberScrollState()
+    val coroutineScope = rememberCoroutineScope()
+    val clipboard: Clipboard = LocalClipboard.current
+
     MjuScaffold(
         modifier = Modifier.fillMaxSize(),
+        floatingActionButton = {
+            FloatingActionButton(
+                modifier = Modifier
+                    .padding(Theme.spacing.small)
+                    .testTag("close_fab"),
+                onClick = {
+                    coroutineScope.launch {
+                        onBack()
+                    }
+                },
+            ) {
+                Icon(
+                    painter = rememberVectorPainter(image = Icons.Filled.Close),
+                    contentDescription = stringResource(R.string.action_back),
+                )
+            }
+        },
     ) { innerPadding ->
-
-        val scrollState = rememberScrollState()
-        val coroutineScope = rememberCoroutineScope()
-        val clipboard: Clipboard = LocalClipboard.current
 
         Column(
             modifier = modifier
@@ -81,100 +104,124 @@ fun PollQrExportScreen(
             )
 
             if (state.poll.uuid == null) {
-                Text("This poll has no unique identifier and therefore cannot be exported.")
+                Text(
+                    text = stringResource(
+                        id = R.string.error_poll_has_no_unique_identifier_cannot_export,
+                    )
+                )
+                return@Column
+            }
+
+            if (state.pollQrBitmap == null) {
+                Text(
+                    text = stringResource(
+                        id = R.string.error_failed_qr_code_generation,
+                    ),
+                )
                 return@Column
             }
 
             Text(
-                text = "With this experimental daisy-chaining feature, you may use multiple offline devices to collect ballots, which is useful in large assemblies."
+                text = stringResource(id = R.string.poll_export_explanation_intro)
             )
             if (state.poll.ballots.isNotEmpty()) {
-                Text(text = "The other devices will not see the ballots already recorded on this device.")
+                Text(
+                    text = stringResource(
+                        id = R.string.poll_export_explanation_no_ballots_are_shared,
+                    )
+                )
             }
-
             SmallVerticalSpacer()
+
             Text(
-                text = "Step 1",
+                text = stringResource(id = R.string.step_1),
                 fontSize = Theme.typography.headlineMedium.fontSize,
             )
             SmallVerticalSpacer()
-            Text(text = "Scan this QR Code with another device that also has the MJ Urn installed:")
 
-            if (state.pollQrBitmap != null) {
-                MediumVerticalSpacer()
+            Text(
+                text = stringResource(
+                    id = R.string.poll_export_explanation_scan_this,
+                ),
+            )
+            MediumVerticalSpacer()
 
-                QrCodeImage(
-                    modifier = Modifier
-                        .align(alignment = Alignment.CenterHorizontally),
-                    bitmap = state.pollQrBitmap,
-                    contentDescription = "QR Code holding the configuration of the poll.",
-                )
+            QrCodeImage(
+                modifier = Modifier
+                    .align(alignment = Alignment.CenterHorizontally),
+                bitmap = state.pollQrBitmap,
+                contentDescription = stringResource(
+                    id = R.string.tts_qr_code_holding_configuration_of_poll,
+                ),
+            )
 
-                SmallVerticalSpacer()
-                Text(
-                    "Here's a clickable excerpt of the content of this QR Code" + " " + "(${state.pollQrContent.length} characters)" + ":"
-                )
+            SmallVerticalSpacer()
+            Text(
+                text = stringResource(
+                    id = R.string.poll_export_explanation_excerpt,
+                ),
+            )
+            // Text("(${state.pollQrContent.length} characters)")
 
-                SmallVerticalSpacer()
+            SmallVerticalSpacer()
 
-                // Our QR Content URI is uppercase because of Base45 encoding in QR Codes.
-                // For the user-facing excerpt, we want lowercase to not disturb users.
-                // Our exchange URIs are case-insensitive anyway.
-                val lowercaseContentUri = state.pollQrContent.lowercase()
-                Text(
-                    modifier = Modifier
-                        .padding(horizontal = Theme.spacing.medium)
-                        .clickable(
-                            enabled = true,
-                            onClick = {
-                                coroutineScope.launch {
-                                    clipboard.setClipEntry(
-                                        ClipEntry(
-                                            // This works as text, I don't know apps using HTML
-                                            ClipData.newHtmlText(
-                                                state.poll.pollConfig.subject,
-                                                lowercaseContentUri,
-                                                buildString {
-                                                    append("<a href=\"${lowercaseContentUri}\">")
-                                                    append(state.poll.pollConfig.subject)
-                                                    append("</a>")
-                                                },
-                                            )
+            // Our QR Content URI is uppercase because of Base45 encoding in QR Codes.
+            // For the user-facing excerpt, we want lowercase to not disturb users.
+            // Our exchange URIs are case-insensitive anyway.
+            val lowercaseContentUri = state.pollQrContent.lowercase()
+            Text(
+                modifier = Modifier
+                    .padding(horizontal = Theme.spacing.medium)
+                    .clickable(
+                        enabled = true,
+                        onClick = {
+                            coroutineScope.launch {
+                                clipboard.setClipEntry(
+                                    ClipEntry(
+                                        // This works as text — I don't know apps using HTML (?)
+                                        ClipData.newHtmlText(
+                                            state.poll.pollConfig.subject,
+                                            lowercaseContentUri,
+                                            buildString {
+                                                append("<a href=\"${lowercaseContentUri}\">")
+                                                append(state.poll.pollConfig.subject)
+                                                append("</a>")
+                                            },
                                         )
                                     )
-                                }
-                            },
-                        ),
-                    text = lowercaseContentUri,
-                    fontFamily = FontFamily(typeface = MONOSPACE),
-                    maxLines = 1,
-                    softWrap = false,
-                )
+                                )
+                            }
+                        },
+                    ),
+                text = lowercaseContentUri,
+                fontFamily = FontFamily(typeface = MONOSPACE),
+                maxLines = 1,
+                softWrap = false,
+            )
 
-                SmallVerticalSpacer()
-                Text(
-//                    "The fact that it looks like an invocation of Creatures Beyond Time is perfectly normal, as it is compressed."
-                    "It looks like an online URL, but it isn't.  This app should open it automatically instead of the browser."
-                )
+            SmallVerticalSpacer()
+            Text(
+                text = buildString {
+                    append(stringResource(id = R.string.poll_export_explanation_url_not_online))
+                    append("  ")
+                    append(stringResource(id = R.string.poll_export_explanation_open_in_app))
+                }
+            )
 
-                SmallVerticalSpacer()
-                Text(
-                    text = "Step 2",
-                    fontSize = Theme.typography.headlineMedium.fontSize,
-                )
-                SmallVerticalSpacer()
-                Text(
-                    "Once the other devices are done collecting ballots, scan with this device the QR Codes they can each generate when using the Export Ballots feature."
-                )
+            SmallVerticalSpacer()
+            Text(
+                text = stringResource(id = R.string.step_2),
+                fontSize = Theme.typography.headlineMedium.fontSize,
+            )
+            SmallVerticalSpacer()
+            Text(
+                text = stringResource(id = R.string.poll_export_explanation_scan_back_once_done),
+            )
 
-                SmallVerticalSpacer()
-                Text(
-                    "We do not provide a QR Code scanner with this app, since we do not want it to access the Camera.  Your favorite QR Code scanner should work."
-                )
-            } else {
-                MediumVerticalSpacer()
-                Text("There was an error generating your QR Code.")
-            }
+            SmallVerticalSpacer()
+            Text(
+                text = stringResource(R.string.poll_export_explanation_why_no_scanner),
+            )
 
             MediumVerticalSpacer()
 
@@ -212,7 +259,7 @@ fun PreviewPollQrExportScreen(
     modifier: Modifier = Modifier,
 //    exchangeUriService: ExchangeUriService = koinInject(), // broken, now
 ) {
-    // Experimenting with this ; but it's clunky!
+    // Experimenting with this ; it works, but it's clunky!
     KoinApplication(
         configuration = koinConfiguration { modules(module) }
     ) {

@@ -38,7 +38,7 @@ import kotlinx.coroutines.launch
 fun GenericHelpScreen(
     modifier: Modifier = Modifier,
     title: String = "",
-    testTag: String = "", // TBD: we can pass this using the modifier instead
+    testTag: String = "", // TBD: we can pass this using the modifier instead?
     onNavigateBack: () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
@@ -71,8 +71,8 @@ fun GenericHelpScreen(
                 },
             ) {
                 Icon(
-                    rememberVectorPainter(Icons.Filled.Close),
-                    stringResource(R.string.button_back),
+                    painter = rememberVectorPainter(image = Icons.Filled.Close),
+                    contentDescription = stringResource(R.string.action_back),
                 )
             }
         },

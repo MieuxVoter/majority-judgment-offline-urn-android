@@ -67,7 +67,7 @@
     <string name="button_skip">Tremen</string>
     <string name="button_let_s_go">Loc\'het eo!</string>
     <string name="button_next_participant">Perzhiad⋅ez da-heul</string>
-    <string name="button_back">Distreiñ</string>
+    <string name="action_back">Distreiñ</string>
     <string name="all_things_considered_i_think">O vezañ kemeret e kont an holl elfennoù e soñj din</string>
     <string name="verb_is">a zo</string>
     <string name="toast_proposal_name_already_exists">Ur c\'hinnig all en deus an anv-mañ dija.</string>

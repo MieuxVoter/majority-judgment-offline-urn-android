@@ -45,7 +45,7 @@
     <string name="button_new_poll">Новый опрос</string>
     <string name="button_next_participant">Следующий участник</string>
     <string name="button_end_the_poll">Завершить опрос</string>
-    <string name="button_back">Назад</string>
+    <string name="action_back">Назад</string>
     <string name="all_things_considered_i_think">В целом, я думаю, что</string>
     <string name="verb_is">это</string>
     <string name="toast_proposal_name_already_exists">Предложение с таким названием уже существует.</string>

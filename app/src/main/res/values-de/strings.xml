@@ -41,7 +41,7 @@
     <string name="button_let_s_go">Los geht’s!</string>
     <string name="button_next_participant">Nächster Teilnehmer</string>
     <string name="button_end_the_poll">Umfrage beenden</string>
-    <string name="button_back">Zurück</string>
+    <string name="action_back">Zurück</string>
     <string name="all_things_considered_i_think">Alles bedacht, ich finde</string>
     <string name="verb_is">ist</string>
     <string name="toast_proposal_name_already_exists">Ein Vorschlag mit diesem Namen existiert bereits.</string>
