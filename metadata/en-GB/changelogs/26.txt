@@ -1,0 +1,5 @@
+* Improve the Preferential Favouritism algorithm
+* Improve the experimental export QR Codes
+* Improve the help screens
+* Generate the export QRs Codes asynchronously
+* More contrast on the grade buttons
